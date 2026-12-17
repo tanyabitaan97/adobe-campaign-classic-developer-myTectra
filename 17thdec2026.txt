@@ -1,0 +1,89 @@
+a) Workflow types
+Campaign (targeting) workflow: Used for audience targeting and delivery. It has no event activity and executes based on deliveries, such as email delivery.
+Technical workflow: Used for back-end processes like imports and data management. This is where event activities live.
+
+b) Activities
+Flow control activities
+Start and End: Mark the beginning and end of the workflow.
+Fork: Splits the flow into parallel paths.
+Scheduler: Runs the workflow daily, weekly, monthly, once or several times a day. You can select the hour and day, and set a validity period.
+Wait: Pauses the workflow for a set duration or until a given date.
+Time constraint: Restricts when the flow can continue.
+Test with date: Branches the flow based on a date condition.
+Jump: Needs a matching pair. The jump start and jump end must carry the same number.
+Alert: Notifies someone. It has a label, an assignment type and assignee, a title and an HTML message.
+External signal: Combines workflows by letting one trigger another, much like a data transfer between them.
+
+Targeting and data activities
+Query: Defines the targeting and filtering dimensions.
+Incremental query: Differs from a plain query in that it processes only new or changed records, and it can retain around 10-12 days of history data.
+Read list: Reads an existing list as the audience.
+Intersection: Keeps only records common to the inbound populations. At least one column must match, which is how the populations are reconciled.
+Enrichment: Adds data to the population. The data can be:
+linked to the filtering dimension
+external data
+linked with 1-1, 0-1 or n (one-to-many) cardinality
+Split: Adds conditions to the inbound population. An outbound transition is created for each subset, and you can also set a limit.
+Deduplication: Removes duplicates from the inbound transition.
+Change dimension: Changes the audience, for example from recipients to another target type.
+
+
+
+Exclusion: Removes records from the population based on a second set (for example, an opt-out or blocklist).
+Update data: Writes or modifies field values in the database for the inbound records.
+Change data source: Switches the data source the workflow works against.
+List update: Adds records to, or removes them from, a list.
+Cells: Manipulates subsets of the population, which is useful for segmentation and defining target groups.
+
+
+a) campaign training
+targeted workflow
+campaign workflow not have event activity. It executes based on deliveries like email delivery
+technical workflow
+
+
+b) activity
+flow control activity
+a) start and end
+b) fork
+c) scheduler like daily,weekly,monthly,once,several times a day, hour and day selection, validity period
+d) wait
+e) time constraint
+f) test with date
+g) jump start and jump end should be same numbers
+h) alert consists of label, assignment type and assignee, title, html message
+i) external signals combines workflows together like data transfer
+action activity
+event activity is in technical workflow
+
+incremental query vs query -> in  IQ, we can keep 10-12 days history data
+intersection -> one column should be same
+
+query-> targeting and filtering dimensions
+Read list
+Enrichment -> add data
+a) data linked to the filtering dimension
+b) external data
+c) link 1-1, 0-1, n cardinality
+
+split activity -> add conditions in inbound population
+for each subset creates, an outbound transition is created
+you can also add limit
+
+cells-> subset manipulation
+
+deduplication-> remove duplicates from inbound transition
+
+change dimension -> to change audience in adobe
+
+exclusion -> 
+update data-> 
+change data source-> 
+list update-> 
+
+
+
+
+
+
+
