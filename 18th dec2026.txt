@@ -1,0 +1,79 @@
+18th dec 2026
+session 3
+https://experienceleague.adobe.com/en/docs/campaign/automation/workflows/introduction/build-a-workflow
+https://experienceleague.adobe.com/en/docs/campaign/automation/workflows/introduction/use-workflow-data
+https://experienceleague.adobe.com/en/docs/campaign/campaign-v8/send/personalize/personalization-blocks
+https://experienceleague.adobe.com/en/docs/campaign/campaign-v8/send/personalize/personalization-fields
+https://experienceleague.adobe.com/en/docs/campaign/campaign-v8/send/personalize/generating-personalized-pdf-documents
+
+
+
+
+a) file transfer -> selectaccount, path filename
+tick on use an external account
+give url 
+
+filetransfer  schedule  expiration advanced
+
+b) file collector -> arrival of files in a directory
+
+c) inbound emails -> recovers and processes emails
+
+d) deliveries -
+a) email, direct mail, mobile, ios, android, other, recurring for campaigns
+
+e) Recurring vs Continuous Delivery
+This is an important interview and practical concept.
+Feature	Recurring Delivery	Continuous Delivery
+Purpose	Repeated campaign execution	Repeated delivery using an existing delivery
+Internal name	Changes with each execution	Remains the same
+Delivery instance	New instance for each execution	Existing delivery is reused
+Typical usage	Daily or weekly campaigns	Automated recurring processes
+Example:
+
+Suppose you have a daily banking campaign.
+- Recurring Delivery: Each execution generates a new delivery instance.
+- Continuous Delivery: The existing delivery is reused, and its internal name remains unchanged.
+
+f) personalization block  -
+
+- dynamic content which contain a specific rendering that you can insert in delivery eg -  add a logo, mirror link
+- resources > campaign management> personalization block
+- include menu
+- resources > templates > delivery templates -> elearning_templates  select template go to include > other and add your created personalization block
+- text personalization -> recipient
+
+g) Add personalization fields 
+- resources > templates > delivery templates -> elearning_templates  select template go to  recipient  > first name
+
+h) Generate personalized PDF documents
+Adobe Campaign can generate variable (personalized) PDF attachments for emails from Word or LibreOffice files (.docx, .doc, .odt). The same JavaScript personalization used in emails works inside these documents.When attaching the file to the delivery, enable the option "The content of the file is personalized and converted to PDF during the delivery of each message."
+
+
+i) display and layout, tracking, execution
+
+j) Workflow types and where to create them	Targeting workflows: Profiles and Targets > Jobs > Targeting workflows (or the home page tab). Campaign workflows: the Targeting and workflows tab of a campaign. Technical workflows: Administration > Production > Technical workflows (best practice: save them in a dedicated folder).
+
+k) Duplicating workflows	Right-click a workflow > Duplicate, change the label, and Save. Later changes to the original are not carried over to the copy.
+
+l) Workflow templates	Reusable configurations of properties and, optionally, pre-built activities. Stored in Resources > Templates > Workflow templates. You can create a template from an existing one or convert a workflow into a template, and set the execution folder for workflows made from it.
+
+m) Topic	        Key points
+Purpose	                Use workflow activities to update the database (lists, subscriptions), send messages, and enrich deliveries and their audiences with workflow data.
+Temporary work table	Data passed between activities is stored in a temporary work table. Right-click a transition to inspect it.
+Display the target	Shows the target population's data (Data tab) and the work table structure (Schema tab).
+Analyze target	        Opens the descriptive analysis wizard to generate statistics and reports on transition data.
+Data purging	         Target data is purged as the workflow runs, so only the last work table is accessible.
+Keep interim populations	The option "Keep the result of interim populations between two executions" retains all work tables. Caution: use only on development or staging                      environments, never in production.
+
+Using target data in deliveries	 Work table data can be used in personalization fields with the syntax <%= targetData.FIELD %>. It works in the content, subject, link labels, and links.
+Restrictions	                 targetData fields are not available in targeting workflows. Only data in the delivery's inbound transition can be used, so the target must be built in the workflow.
+Example workflow	          Data loading (file) → Enrichment → Delivery.
+Example: loading the file	A CSV with Music, First name, Last name, Account, CD/DVD and Card columns is loaded through the Data loading (file) activity.
+Example: enrichment	      Reconciles the file data with the database using the account number as the key (source Account matched to destination @account).
+Example: delivery	           Created from a template, with recipients set by the inbound transition. The template uses Target extension fields (e.g., favorite music genre, CD or DVD). A script adds a 10% coupon when targetData.Card equals 1 (loyalty card holders).
+Updating the database	          Collected data can enrich message personalization (e.g., number of contracts, average cart), refine targeting (e.g., contract co-holders, top subscribers), or be exported or archived in a list.
+List update activity	          Stores work tables in a datalist. You can pick an existing list or create one, where the name and record folder can be computed.
+Update data activity	          Performs mass updates of fields in the database.
+
+
