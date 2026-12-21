@@ -1,0 +1,352 @@
+In a campaign, you can create 28 workflows
+https://experienceleague.adobe.com/en/docs/campaign/campaign-v8/data/import-export/import-operations-samples
+1) import examples
+Import a list of recipients
+Go to Profiles and targets → Lists → Create → Import a list.
+Select the local file, name the list, choose where to save it, then click Next → Start.
+Import new records from a text file
+Create a New import under Jobs, using the New text import template with Simple import.
+Select the file and map the fields with Guess the destination fields.
+Target the Recipients (nms:recipient) table and choose Insertion.
+Click Start. With Tracking mode enabled, you can review each record, including rejects.
+Update and insert recipients
+Use this to update existing records and create new ones from the same file.
+Keep Update or insert, with duplicate management set to Update.
+Use Birth date, Name and Company as the reconciliation key.
+Enrich data, giving priority to database values
+Choose Update, with Reject entity for doubles and Update for duplicates.
+Set Last name and Company to Update only if destination is empty.
+Use Birth date, Email and First name as the reconciliation key.
+For those two fields, only blanks are filled and existing values are preserved.
+Update data, giving priority to file values
+Use the same operation, duplicate settings and reconciliation key as in sample 4.
+Set Account number to Take empty values into account.
+File values replace database values, so a blank account number in the file also erases the stored one.
+
+2) https://experienceleague.adobe.com/en/docs/campaign/automation/workflows/executing-a-workflow/workflow-life-cycle
+Three main stages
+
+Being edited: This is the design stage and the status of every new workflow. The server isn't handling it yet, so you can change it without risk.
+Started: The server handles the instance and runs its tasks. You can still make changes, but with some caution.
+Finished: No tasks are in progress, or an operator has explicitly stopped the instance.
+
+Reading a running workflow (the page's example)
+
+Activity indicators: Outlined activities (Start, Delivery) have run successfully. A flashing activity (Approval) is in progress.
+Transition labels: 574 - Ok after Delivery means delivery preparation succeeded and targeted 574 recipients.
+Approval step: The workflow waits for a decision from an operator in the assigned group. Members with an email address or mobile number are notified.
+
+3) https://experienceleague.adobe.com/en/docs/campaign/automation/workflows/monitoring-workflows/monitor-workflow-execution
+Topic	Key points
+Progress display	Blue means executed, blinking means pending, orange means warning and red means error. Results appear on transitions.
+Logs	The Tracking tab lists all messages. You can also view logs by activity or task.
+Purging logs	History is kept, even after a restart, until you use Actions → Purge history.
+Worktables	These are deleted when the workflow passivates. Use List update to keep the data.
+Errors	By default the workflow pauses and supervisors are emailed. You can set it to Ignore errors, for the whole workflow or per activity.
+Process errors option	Adds an error transition for file system errors, not for faulty activity configuration.
+Start vs. Restart	Start resumes a paused workflow from where it stopped. Restart runs all activities again.
+Editing paused workflows	Changes to unexecuted activities apply, but changes to executed ones don't. Paused activities may not pick them up correctly, so a full restart is recommended.
+Instance supervision	Go to Monitoring → General view to see server activity and failed workflows and deliveries.
+Parallel runs	Use an instance variable (such as isRunning) to skip a run while another is active.
+Database maintenance	The Database cleanup workflow automatically removes obsolete data.
+Long-paused workflows	A warning appears after 7 days. By default, after 4 notifications (about a month) the workflow is stopped, and its tables are purged at the next cleanup.
+Status views	Go to Administration → Audit → Workflows Status for views such as Running, Paused and Failed. You can also filter on @status.
+Audit trail	Administrators can check workflow states and recent changes.
+
+
+4) https://experienceleague.adobe.com/en/docs/campaign/automation/workflows/monitoring-workflows/monitor-technical-workflows
+Adobe Campaign: monitoring technical workflows (for admins, Campaign v8 and Classic v7)
+
+Instance dashboard: In the Monitoring tab, check for red indicators. If you find any, confirm that the necessary processes are running and aren't too old, and check their logs for recurring errors.
+Location: Technical workflows are under Administration → Production → Technical workflows.
+
+What to check
+
+Database cleanup (cleanup): Run time should stay fairly constant and not interfere with other workflows.
+Tracking (tracking): It should run on schedule (hourly by default) without recurring errors.
+Deliverability update (deliverabilityUpdate): It should succeed daily, with rules updating regularly.
+Campaign process (operationMgt, deliveryMgt and others): These should run on schedule without recurring errors.
+
+Supervision and upkeep
+
+Supervisors: Add people who can act on failures to the Workflow supervisors group, and make sure their email addresses are valid.
+Critical workflows: Mark essential ones, such as daily imports, as Production so they appear in bold.
+Maintenance list: For each custom technical workflow, record its name, location, purpose, schedule, dependencies, owner and error instructions.
+Planning: Organise monitoring by daily, weekly or monthly frequency.
+Automation: Use monitoring workflows to email alerts about failures or oversized tables, and create views to monitor workflows together.
+
+To check count also
+
+5) https://experienceleague.adobe.com/en/docs/campaign/automation/campaign-optimization/campaign-typologies
+Adobe Campaign: campaign typologies (applies to Campaign v8 Client Console)
+
+Campaign Optimization: This module controls, filters and monitors delivery sending to avoid conflicts between campaigns. It may be included or sold as an add-on, depending on your license.
+Typology: A set of verification rules applied to messages during delivery analysis.
+Rules per delivery: A typology can contain several rules, but a delivery can use only one typology.
+Location: Administration → Campaign management → Typology management.
+
+Rule types
+
+Filtering: Excludes part of the target based on criteria.
+Control: Checks that messages are valid before sending.
+Pressure (add-on): Limits marketing fatigue.
+Capacity (add-on): Limits load to keep processing conditions optimal.
+Offer presentation (with the Interaction module): Controls the flow of offer propositions.
+
+How to use them
+
+Create the rules and group them in a typology.
+Apply the typology to your delivery.
+Test its behaviour with campaign simulations.
+
+
+6) https://experienceleague.adobe.com/en/docs/campaign/automation/campaign-optimization/filtering-rules
+
+Adobe Campaign: filtering rules (applies to Campaign v8 Client Console)
+
+Purpose: They exclude messages based on criteria defined in a query, linked to a targeting dimension.
+Organisation: They can sit in typologies with other rule types, or in a dedicated Filtering typology.
+
+Creating a rule (example: excluding underage newsletter subscribers)
+
+Go to Administration → Campaign management → Typology management → Typology rules and click New.
+Create a Filtering rule that applies to all channels.
+In the Filter tab, change the targeting dimension to Subscriptions (nms:subscription).
+Build a query on recipient age and save it.
+In the Typologies tab, link the rule to a campaign typology and save.
+
+Other options
+
+Conditional application: In the rule's General tab, restrict it to deliveries or delivery outlines that match a filter.
+Applying to a delivery: In the delivery wizard, click To → Exclusions, then add filtering typologies or individual rules.
+Reuse: Set these in a delivery template so new deliveries get them automatically.
+Workflows: Typologies and filtering rules can be used in the Delivery outline activity.
+
+Default deliverability rules
+
+Exclude addresses (addressExclusions) and Exclude domains (domainExclusions) check recipients against an encrypted global suppression list, and matches aren't sent the email.
+They help stop you being denylisted, for example after a spamtrap signs up through a web form.
+The listed addresses and domains are hidden, and the logs show only the number of recipients excluded.
+
+7) https://experienceleague.adobe.com/en/docs/campaign/automation/campaign-optimization/control-rules
+Adobe Campaign: control rules (applies to Campaign v8 Client Console)
+
+Purpose: They check that messages are valid and of good quality before delivery, such as character display, SMS size and address format.
+
+Built-in rules
+
+Object approval (email): Flags special characters in the sender object and address that could cause problems.
+URL label approval (email): Each tracking URL must have a label.
+URL approval (email): Checks tracking URLs for the "&" character.
+Message size approval (mobile): Checks SMS size.
+Validity period check (email): The period must be long enough to send all messages.
+Proof size check (all channels): Raises an error if the proof target exceeds 100 recipients.
+Wave scheduling check (email): The last wave must be scheduled before the validity period ends.
+Unsubscription link approval (email): Both HTML and Text versions need at least one opt-out link.
+
+Creating a custom rule (example: SMS to more than 100 recipients)
+
+Create a Control typology rule with a Warning alert level.
+Add the threshold script in the Code tab.
+Link the rule to a campaign typology, then reference that typology in the SMS delivery.
+Run delivery analysis to apply the rule.
+
+Alert level effect
+
+Warning: You're alerted, but the delivery can still be sent.
+Higher level: The delivery is blocked and Confirm delivery is unavailable.
+
+8) https://experienceleague.adobe.com/en/docs/campaign/automation/campaign-optimization/pressure-rules
+Adobe Campaign: pressure rules (applies to Campaign v8 and Classic v7)
+
+Purpose
+
+They limit how many messages a recipient gets, to prevent marketing fatigue, and prioritise between campaigns.
+
+Key concepts
+
+Threshold: The maximum messages per recipient in a period, either fixed or calculated per recipient. A threshold of 0 blocks all deliveries.
+Weight: The delivery's priority (default 5), either fixed or calculated by formula. A rule's weight can be overridden on each delivery.
+Arbitration: A message is sent only if messages sent + higher-weighted messages < threshold. Otherwise the recipient is Excluded by arbitration.
+
+Creating a rule
+
+Create a Pressure typology rule and set its execution order and frequency as needed.
+In the Pressure tab, set the period, threshold and weight.
+Use the Restriction tab to limit which recipients and messages count.
+Link the rule to a typology and select that typology in the delivery.
+
+The rule's targeting dimension must match the delivery mapping's.
+
+Periods
+
+Periods are rolling, in days, and can be grouped by day, week, month or quarter.
+With monthly grouping, a period spanning two months counts deliveries from both.
+
+Arbitration timing
+
+It's re-applied nightly by the Forecasting and Campaign jobs workflows.
+When weights are equal, the earliest scheduled campaign is sent.
+
+Use cases
+
+Threshold by status: Iif(@status=0,2,4) allows prospects 2 messages a week and customers 4.
+Weight by behaviour: Raise a delivery's weight using propensity scores or purchase history.
+Highest weight only: Set each delivery's weight, and schedule extraction before both the contact date and the nightly arbitration.
+
+Checking exclusions
+
+See the analysis result, the delivery's Exclusions sub-tab, or Audit → Causes of exclusions.
+
+9) experienceleague.adobe.com/en/docs/campaign/automation/campaign-optimization/consistency-rules
+Adobe Campaign: consistency rules (applies to Campaign v8 Client Console)
+
+Purpose
+
+They control deliveries, such as volume, nature and relevance, to keep communications consistent.
+Capacity rules stop your infrastructure, servers or call centres from being overloaded.
+
+Creating a capacity rule
+
+Go to Administration → Campaign management → Typology management → Typology rules and click New.
+Select the Capacity type.
+In the Capacity tab, add availability lines (time periods and the load each can handle).
+Add the rule to a typology and reference that typology in the delivery.
+Monitor usage in the Capacity and Consumptions tabs.
+
+Defining availability
+
+One by one: Enter each period and its load manually.
+In sets: Specify the duration and number of periods, with optional recurring schedules, such as 10 calls an hour from 9 AM to 5 PM on workdays.
+The Forecasting workflow creates the scheduled lines automatically.
+Adobe recommends creating availability lines through file imports.
+
+When capacity is exceeded
+
+By default, limits are for information only.
+To enforce them, enable Exclude from the target messages in excess of capacity.
+The delivery's formula decides which messages are kept.
+Messages are spread evenly over the availability range. For email, Do not limit instantaneous delivery capacity lets you send them all at once.
+
+Note: The page's call centre example first says 20 calls a day, then configures 150, so use your actual capacity.
+
+
+10) https://experienceleague.adobe.com/en/docs/campaign/automation/campaign-optimization/apply-rules
+Adobe Campaign: applying typology rules (applies to Campaign v8 Client Console)
+
+Applying a typology to a delivery
+
+Create a typology under Administration → Campaign management → Typology management → Typologies.
+In the Rules tab, click Add, select the rules and save.
+In the delivery properties, open the Typology tab and select it.
+Optionally, set it in a delivery template so new deliveries use it automatically.
+
+Application conditions
+
+You can limit a rule to certain deliveries or recipients with Edit the rule application conditions in the General tab.
+This doesn't apply to control rules.
+
+Calculation frequency
+
+Arbitration reruns every night.
+A Frequency of 0 keeps results until the next run, while a value above 12 keeps them longer (the page gives no unit).
+Re-apply the rule at the start of personalization applies it even if saved results are still valid.
+
+Standard execution order
+
+Control rules set for the start of targeting.
+Filtering rules: built-in address checks, then your own rules, then deduplication if needed.
+Pressure rules.
+Capacity rules.
+Control rules set for after targeting.
+Control rules at the start of personalization, when expired rules are also recalculated.
+Control rules at the end of personalization.
+
+Among rules of the same type, a lower order number runs first.
+
+Control rule phases
+
+Start of targeting: Stops errors before personalization runs.
+After targeting: For checks that depend on target size.
+Start of personalization: For checks on personalization approval.
+End of analysis: For checks that need personalization to be complete.
+
+Additional settings
+
+IP affinities: Route deliveries to specific delivery servers to control outgoing email traffic (not for filtering typologies).
+Distributed Marketing: Replace central rules with local ones, if your license includes this option.
+
+11) https://experienceleague.adobe.com/en/docs/campaign/automation/campaign-orchestration/marketing-campaign-templates
+Adobe Campaign: campaign templates (applies to Campaign v8 and Classic v7)
+
+Purpose
+
+Every marketing campaign is based on a template that stores its main characteristics and capabilities.
+The built-in template has all functions enabled. What's available depends on your permissions, add-ons and configuration.
+
+Creating a template
+
+In Explorer, go to Resources → Templates → Campaign templates.
+Click New, or duplicate the built-in template.
+Enter a label, click Save and reopen the template.
+In the Edit tab, define its properties.
+Use Advanced campaign parameters to enable modules.
+To add a workflow, set Targeting and workflows to Yes, click Add a workflow, build it and save.
+
+Modules
+
+Control group: Adds control population settings.
+Seed addresses: Adds seed address settings.
+Documents: Lets you attach documents.
+Delivery outline: Adds delivery outlines under Documents.
+Targeting and workflows: Adds campaign workflows and a Jobs tab for execution order.
+Approvals: Sets which processes need approval and who approves them.
+Expenses and objectives: Adds the Budget tab.
+
+Disabled modules don't appear in the template or in campaigns based on it.
+
+Template properties
+
+Label: Mandatory, and used as the default for new campaigns.
+Nature: Chosen from the natureOp enumeration.
+Type: Unique (default), recurring or periodic.
+Duration: Used to fill in campaign start and end dates. For recurring campaigns, set the dates in the template.
+Related program: Links campaigns to that program.
+
+12) https://experienceleague.adobe.com/en/docs/campaign-classic/using/sending-messages/monitoring-deliveries/about-message-tracking
+Adobe Campaign Classic v7: message tracking
+
+This page covers v7-specific features, mainly hybrid and on-premise setups. For general guidance, it points to the Campaign v8 tracking documentation.
+
+Configuration
+
+Tracking types: Web tracking follows website visits, and message tracking follows deliveries and recipient behaviour.
+Setup: Configure tracking on the application and web servers, and register the instance with a tracking server.
+Data processing: The Tracking technical workflow processes and stores the collected data.
+Managed Cloud: For v8 Managed Cloud Services, Adobe handles the configuration.
+
+Web application tracking (v7 only)
+
+It tracks visits to forms and landing pages.
+Visitors can be given an opt-out option.
+
+Basic checks
+
+Make sure the trackinglogd process is running (nlserver pdump), and start it with nlserver start trackinglogd if needed.
+Confirm the Tracking workflow has run recently.
+
+Troubleshooting
+
+Issue	What to do
+Workflow fails on a corrupted log (Windows only)	Find the bad line, stop the workflow, delete the line and restart.
+Links fail intermittently	Check the redirection URL, server configuration, delivery XML files, IDs and file permissions (at least 644).
+Updating NmsTracking_Pointer	Stop the workflow and trackinglogd, change the value, then restart both.
+Problems in some webmail	Remove extra line breaks from the click tracking formula.
+Slow log retrieval	Increase logCountPerRequest in serverConf.xml (default 1,000, maximum 10,000).
+Logs not linked to recipients	Use matching target mappings, with custom broadlog and trackinglog schemas for custom targeting.
+
+13) 
+
+
+
+
