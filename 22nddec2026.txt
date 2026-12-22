@@ -1,0 +1,106 @@
+campaign session 22nd dec 2026
+
+https://experienceleague.adobe.com/en/docs/campaign-classic-learn/tutorials/automating-with-workflows/refining-targets-by-combining-query-results
+a) Create a workflow called Apparel Sale for Men.
+Add a query for men under 80, which returns 7,589 recipients.
+Add a second query for people in Los Angeles or New York, which returns 95. The presenter uses Distribution of values to see recipient counts by city when choosing.
+Connect both queries to an Intersection, which returns 40 (men under 80 in those cities).
+Replace it with a Union. The count goes up, though the presenter notes this isn't the best use case for it.
+
+https://experienceleague.adobe.com/en/docs/campaign-classic-learn/tutorials/automating-with-workflows/creating-a-targeting-workflow
+b)recurring targeting workflow
+ Create the workflow: go to Campaigns → Create → More → Targeting workflows, choose a template, add a name and description, and save.
+Add a Query activity: under Edit query → Filtering conditions, use Advanced selection → Edit the formula using an expression to build two conditions:
+Day(Birth date) equals Day(GetDate())
+Month(Birth date) equals Month(GetDate())
+Add a Scheduler: place it before the query and set it to run daily at midnight. You can also set a validity period or a number of runs.
+Add a List update (optional): place it after the query to save the matching recipients to a list, either new or existing.
+Save and start the workflow.
+The key idea is that matching only day and month, not year, picks up everyone celebrating a birthday today.
+
+c)
+from where recipients is populated in query in targeting and filyering fimension
+
+In Adobe Campaign Classic, Recipients in the query comes from the built-in recipient schema, nms:recipient, which maps to the NmsRecipient database table. It's the default in a new query.
+
+Targeting and filtering dimensions
+
+The targeting dimension is the type of record the query returns, such as recipients.
+The filtering dimension is where your conditions are applied. It can be the same table or a linked one, such as subscriptions or delivery logs.
+
+You can change either one on the first screen after clicking Edit query. The choices come from the data schemas, found under Administration → Configuration → Data schemas.
+
+Where the recipient records come from
+
+The schema only defines the structure. The records themselves are usually added through:
+
+file imports, using an import wizard or a Data loading (file) workflow
+web forms, such as sign-up or subscription pages
+manual entry under Profiles and Targets → Recipients
+integrations with CRM or other external systems
+
+
+d) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/tutorials/automating-with-workflows/refining-targets-by-excluding-query-results
+This video shows how to remove unwanted recipients from a target, create a reusable predefined filter, and troubleshoot a workflow using logs.
+
+Why exclude early: typology rules already remove block listed and opted-out profiles just before a delivery is sent. Excluding them in the workflow as well gives a more accurate estimate of your audience.
+
+The demo (continuing Apparel Sale for Men):
+
+Create a filter: under Profiles and Targets → Predefined filters, create one for recipients with an empty email, preview it and save.
+Add an exclusion query: combine that filter OR the built-in block listed email filter.
+Add an Exclusion activity: connect both the union (main target) and the new query to it.
+Fix the error: the first run fails because no main set was defined. Setting the union as the primary set resolves it.
+Check and finish: the final target is 6,456 recipients.
+
+Troubleshooting tips
+
+View logs by right-clicking an activity (Display logs), through the Journal tab, or through Display tasks and logs. Messages are errors, warnings or information.
+Enable but do not execute pauses the workflow before an activity, so you can right-click the incoming transitions and select Display target to check the data.
+To resume, set the activity back to Normal execution, save, and click Start rather than Restart.
+
+what does this excludes?
+It removes anyone in your target who matches at least one of these:
+
+Empty email: the recipient's profile has no email address.
+Block listed email: the address is flagged "no longer contact by email", for example because the person opted out.
+
+In your screenshot, that's 1,188 of the 7,644 in the Union, leaving 6,456 to target.
+
+
+e) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/tutorials/automating-with-workflows/creating-a-workflow
+a promo code by email, then follows up by SMS.
+
+Create the campaign: go to Campaigns → Create → Campaign, add a label, choose a program, and open Targeting and workflows.
+Query 1: select subscribers of the newsletter information service.
+Query 2: select recipients whose email and mobile fields are not empty.
+Union: connect both queries to combine their results.
+Email delivery: choose a template, personalise it with the recipient's first name, and save. Then enable Generate an outbound transition so the workflow can continue.
+Wait: add a delay to give customers time to use the code (the default unit is days).
+SMS delivery: choose a mobile template to remind them the code is still available.
+Save and start the workflow.
+
+Check the Union step before reusing this. A Union includes anyone in either query, so people who never subscribed to the newsletter would also get the offer just because they have an email and mobile number. To target only subscribers with both contact details, as the video's goal suggests, use an Intersection instead.
+
+f) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/tutorials/automating-with-workflows/using-the-update-list-activity
+This video explains lists in Adobe Campaign and how to create one from a workflow. A list is a static set of profiles that can be targeted in a delivery.
+
+Two types of list
+
+Group: created and filled manually in the client console.
+List: filled by a workflow using the List update activity.
+
+Best practices
+
+Use lists only where they noticeably improve performance, such as for recurring queries reused across campaigns. Each list adds a database table.
+Refresh them regularly, scheduling the update after data loading workflows.
+Set an expiry date so unused lists are deleted automatically.
+
+The demo (continuing Apparel Sale for Men)
+
+Attach a List update activity to the Exclusion activity.
+Choose Create the list if necessary (computed folder and name), pick the Lists folder and name the list. The other options are selecting an existing list, or computing only the name.
+Keep Create or use a list with its own table checked for performance.
+Keep Purge and reuse the list if it exists checked to replace the contents on each run. Unchecked, new results are added instead.
+Start the workflow. An outbound transition is off by default but can be enabled.
+Check the list under Profiles and Targets → Lists. Its count should match the workflow's target, and you can set the expiry date on the Edit tab.
