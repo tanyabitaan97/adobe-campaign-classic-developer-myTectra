@@ -1,0 +1,233 @@
+campaign session
+23rd dec 2026
+
+a) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/tutorials/automating-with-workflows/manage-time-zones
+The video explains how Adobe Campaign handles time differences between countries served by the same instance. A default time zone is set when the instance is created, but you can change it for a whole workflow or for individual activities.
+
+Scheduling: The scheduler controls when jobs run, and some activities have their own scheduling settings.
+Demo: The presenter creates a workflow called "Scheduler Sample", adds File Collector and File Transfer activities, and selects a time zone in each one's Advanced tab.
+Time zone options:
+Default: uses the workflow's time zone, or otherwise the application server's.
+Server: uses the Adobe Campaign application server's time zone.
+Operator/User: uses the time zone of the person running the workflow.
+Database: uses the database server's time zone.
+Specific time zone: lets you pick any one you need.
+Overrides: An activity may need a different time zone from the workflow's, for example during a data import so that dates are interpreted correctly.
+
+Key takeaway: Set time zones at the workflow level, and override them for individual activities only where needed.
+
+b) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/tutorials/automating-with-workflows/validation-flow-configuration
+
+The video shows how to add approval steps to a campaign so that reviewers sign off before a delivery is sent.
+
+Prerequisite: An administrator must first configure the reviewers, who can be individual operators or operator groups.
+Campaign-level approvals: If the same reviewers apply to all deliveries, set this once at the campaign level and it carries down to every delivery in the workflow.
+Setup: Open the campaign, go to Edit → Advanced campaign parameters → Approvals, choose the approval steps and assign reviewers.
+Approval types: Content, target, budget and data extraction are available. The demo enables only content and target.
+Multiple reviewers: A step is approved as soon as any one of them approves it.
+Reviewer access: Reviewers can use the full campaign tool or a restricted web version.
+
+Ways to approve
+
+In Adobe Campaign: Use the approval button on the campaign dashboard, or open the delivery through the Campaigns tab.
+By email: Reviewers click the link in the email, log in, and accept or reject. They are also notified if another operator acts on the step first.
+
+Outcome: If both content and target are approved, the delivery is sent. If either is rejected, the workflow stops, and the campaign developer must make changes and restart the approval process.
+
+c) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/tutorials/automating-with-workflows/validation-flow-configuration
+Summary: Delivery-Level Approvals in Adobe Campaign
+
+Approvals can also be set on an individual delivery when its steps or reviewers differ from the campaign's. Delivery settings override campaign settings.
+
+Setup: Build the selection logic and email delivery in the campaign workflow, then double-click the delivery activity and go to Properties → Approval tab.
+Options: These are the same as at the campaign level, plus one extra step.
+Delivery confirmation: A final approval just before sending, which reduces the risk of accidental sends. It is highly recommended for ad hoc campaigns but not for scheduled ones.
+Tracking: To see the actions taken during approval, open the delivery and go to Edit → Audit → Approval.
+
+d) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/tutorials/automating-with-workflows/validation-flow-configuration
+Summary: The Workflow Approval Activity in Adobe Campaign
+
+Unlike campaign or delivery approvals, this activity builds approvals into the workflow itself. This lets you approve the targeting logic before a delivery launches, with multiple approval levels if needed.
+
+Setup: Drag the Approval activity from the Flow Control tab and connect it to any activity in your selection logic.
+Approvers: Double-click the activity, choose an operator or operator group as the assignment type, and select the assignee. Approvers get an email and must log in to approve or reject.
+Multiple approval: If this box is ticked, several operators can respond. If one approves and another rejects, both branches are followed.
+Expiration: You can set a deadline in the Expiration tab. If nobody responds in time, the workflow continues through an automatically created expiration output.
+Inbound branches: Use only one. Multiple branches send separate emails for each, and a later approval overrides an earlier one.
+Outputs: Connect them to other activities or deliveries, depending on your business objective.
+
+
+e) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/tutorials/automating-with-workflows/enrichment-activity
+
+Summary: Configuring the Enrichment Activity in Adobe Campaign
+
+An enrichment activity adds data to the workflow's working table, either as extra columns or as links to other data. The demo uses it to split recipients by how many emails they received and opened.
+
+Enrichment options
+
+Data linked to the filtering dimension: pulls or aggregates related data (used in this demo).
+External data: selects data from an external database.
+Offer proposition: creates or specifies offer fields.
+Link: joins the working table to another table using keys.
+
+Steps
+
+Add a Query to select recipients (here, the Training folder).
+Connect an Enrichment activity to it.
+From the Delivery logs table, count unique deliveries and name the field countDeliveries.
+From the Tracking logs table, filter the URL type to Open, count the results and name the field countOpens.
+Add a Split activity that filters on this additional data.
+
+Segments
+
+Segment	Deliveries	Opens
+1	3 or fewer	Empty (zero)
+2	3 or more	2 or more
+
+It's also good practice to enable Generate complement to capture recipients who match neither segment.
+
+Note: The second segment is labelled "Greater than three deliveries", but its condition is 3 or more. You may want to change the label to match.
+
+
+f) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/tutorials/automating-with-workflows/configure-scheduler-activities
+Summary: Configuring a Scheduler Activity in Adobe Campaign
+
+The Scheduler activity, found under Flow Control, sets when a workflow or activity starts.
+
+Steps
+
+Double-click the Scheduler, give it a label and click Change to open the scheduling wizard.
+Choose a frequency: several times a day, daily, weekly, monthly or once.
+For several times a day, either add specific times or repeat at a set interval between a start and end time.
+Select the days it should run. Every day is the default, but you can pick specific weekdays.
+Set the validity period:
+Permanent
+Date range, from a start date to an end date
+Limited iterations, a maximum number of runs
+Review the summary, including the upcoming launch times.
+Click Finish, then OK.
+
+g) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/tutorials/automating-with-workflows/data-segmentation
+Summary: The Integrated Customer Profile in Adobe Campaign (Data Segmentation, Part 1)
+
+This demo shows how Adobe Campaign brings demographic, transactional and behavioural data together in one profile for each customer, using a fictitious brand called Wefinance.
+
+What the profile contains
+
+Timeline: every interaction with the customer, such as emails sent, opened and clicked, website visits, push notifications, offers, call centre contact, text messages and direct mail.
+Preferences: interests (for example banking, wealth management and credit cards), preferred channel and how often the customer wants to hear from the brand.
+Demographics: name, email, phone, address and VIP status.
+Mobile data: app activity and, if the customer consents, location.
+Transactions: loyalty and purchase data uploaded into Campaign. How much to include depends on your segmentation needs.
+Communications and tracking: all messages sent, with opens and click-throughs.
+
+Example use case: When an app user who shares their location is near a Wefinance branch, a push notification can encourage them to visit.
+
+Key takeaway: A single view of each customer helps marketers understand past interactions and build more advanced segmentation.
+
+h) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/tutorials/automating-with-workflows/data-segmentation
+Summary: Customer Segmentation in Adobe Campaign (Data Segmentation, Part 3)
+
+This demo shows how to build the audience for a customer journey promoting a new credit card offer, using segmentation workflows.
+
+Ways to select an audience
+
+User filters: ready-made business filters, such as most active customers, RFM segment or recent email clickers.
+Subscriptions: people signed up to a topic, such as wealth management.
+Lists: previously created groups, such as high-value or at-risk customers.
+Filtering conditions: custom queries on any field or table, which requires knowing how your data is structured.
+
+Demo steps
+
+Start with about 15,000 consumers.
+Narrow to active consumers, defined here as those with a purchase after 1 January 2014, leaving just over 7,300. (The presenter first mentions "the past 18 months" but applies this date.)
+Use a Union to merge them with newly imported acquisition contacts from a local branch.
+Save the result as an "Active consumers" list for the customer journey.
+
+Analysis
+
+You can preview counts and distributions at any point. For example, roughly 75% of consumers are in the US.
+Descriptive analytics reports let you explore a segment mid-workflow. An age-by-state report showed the most senior consumers are mainly in California and Texas.
+Queries and reports can be saved for reuse.
+
+Other capabilities
+
+Automated segmentation: for example, updating interest-based audiences daily.
+Predictive split: uses scores or models to choose the best recipients within size or budget limits, or to maximise profit.
+Adobe Analytics integration: audiences created in Analytics can be brought into Campaign workflows.
+
+This is the segmentation workflow from the Part 3 demo, which builds the "Active consumers" audience.
+
+Step	Activity	What happens	Count
+1	Start	Launches the workflow	
+2	Query: Recipients (shared)	Selects all existing consumers	15,009
+3	Split	Keeps only active consumers (purchases after 1 January 2014)	7,376
+4	Query: Recipients - Acquisition	Selects the newly imported contacts	Not shown
+5	Union	Merges active consumers with the new contacts	7,627
+6	List update	Saves the result to a list for the customer journey
+
+This is the Wefinance credit card customer journey mentioned in the Part 3 demo. The Customers query (highlighted) is the segmentation step that supplies its audience.
+
+Start, then select the Customers audience.
+Send the credit card offer email.
+Wait 2 days, then send a direct mail.
+Wait 10 days, then check CC Applications?
+Those on the No branch get a follow-up email, "Did you get the mailer".
+Wait 2 days, then check for applications again:
+Yes: send a Thank You message, then End.
+No: move to a follow-up journey.
+
+
+i)  https://experienceleague.adobe.com/en/docs/campaign-classic-learn/tutorials/automating-with-workflows/managing-approvals
+Summary: Managing Approvals in Adobe Campaign Classic
+
+The video explains the difference between delivery approvals and workflow approvals.
+
+Campaign-level approvals
+
+Go to Edit → Advanced Campaign Parameters → Approvals. All deliveries in the campaign inherit these settings.
+
+Approval	What the reviewer checks
+Content	The proofs are correct (most common for email)
+Target	The targeting is appropriate
+Budget	Budgeting is correct
+Extraction	The extracted files, for direct mail only
+
+Delivery-level approvals
+
+Double-click the delivery, then go to Properties → Approvals. The demo adds Target Approval. Confirm the delivery before sending is selected by default and helps prevent accidental sends.
+
+Ways to approve
+
+In the console: Use the campaign dashboard to accept or reject, with an optional comment.
+By email: Click the link, log in and respond.
+
+After all approvals, the delivery still needs to be confirmed if that option is on. You can see the history under the delivery's Audit → Approvals tab.
+
+Workflow approvals
+
+Drag an Approval activity from Flow Control and assign an operator or group.
+It has Yes and No branches. In the demo, Yes leads to the delivery and No to End.
+It doesn't appear on the campaign dashboard. The demo responds through the email link.
+
+Key difference: Campaign and delivery approvals hold a delivery until all approvals are met, while workflow approvals decide which path the workflow follows.
+
+
+j) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/tutorials/automating-with-workflows/workflow-best-practices-for-marketers
+Summary: Workflow Best Practices for Marketers in Adobe Campaign
+
+Adam Wilson, who leads a data and integrations team, counts down his top five tips.
+
+5. Manage logging. Keeping interim population results helps with testing and debugging, but uses database space. Before moving a workflow to production, untick the option and remove debugging information from the journal.
+
+4. Monitor production workflows. Set up alerts to custom operator groups so the right people hear about problems, especially for critical workflows. For example, campaign managers handle campaign alerts and a data team handles ETL alerts.
+
+3. Test before updating. Try changes in development or staging first, especially for workflows that write to schemas or use significant resources.
+
+2. Use external signals. Break complex workflows into smaller ones that trigger each other, which simplifies maintenance and monitoring. Document or pass the originating workflow's name to make debugging easier.
+
+1. Keep production stable.
+
+Run ETL and maintenance workflows outside working hours.
+Spread daytime workflows out so they don't all run at once.
+Stagger email sends by a few minutes (for example 10:10, 10:15 and 10:20). This eases server load and may put your email higher in inboxes than those sent on the hour.
