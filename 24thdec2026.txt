@@ -1,0 +1,334 @@
+campaign session
+24th dec 2026
+
+
+a) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/tutorials/landing-pages/configure-landingpages
+This video shows how to create and configure a landing page in Adobe Campaign.
+
+Setup
+
+Under Campaigns, open Web Applications, click Create, choose the new landing page template, edit the label, pick a folder and save.
+In the Edit tab, delete the End activity and add a Page activity after the Storage activity. In that new page's properties, uncheck "Enable outbound transitions", then save.
+
+Step 1: Select and load the template
+
+Open each page activity and either import a template from a file or choose a built-in one (the presenter uses acquisition template 1). You can rename the page in its properties.
+
+Step 2: Configure the content
+
+Change the background and button colors using the editor's right-hand panel.
+Link each form field to its database field, and mark fields such as phone number as mandatory.
+Set the button's action to "Next page".
+On the thank you page, insert a first name personalization field from the toolbar to greet the recipient. It appears highlighted in yellow.
+
+Step 3: Publish
+
+Click Publish on the web application dashboard.
+
+
+b) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/tutorials/landing-pages/create-a-preference-center
+
+This video shows how to build a preference center (subscription page) in Adobe Campaign Classic using its web application editor.
+
+Create the web application
+
+Default templates are stored under Resources > Templates > Web Application Templates.
+Go to Resources > Online > Web Applications, click New, and choose the Newsletter Subscription template.
+Give it a unique, meaningful internal name (the example uses "promo subs"), since it becomes part of the URL.
+
+Understand the workflow
+
+Preloading matches the visitor to an existing recipient profile, or treats them as anonymous.
+Subscription page collects profile details and communication preferences.
+Storage saves the input, using a reconciliation field to update a matching profile or create a new one. You can set which folders to search and to create recipients in.
+End finishes the workflow.
+
+Customize the page
+
+Double-click the subscription activity and use the point-and-click editor, or the Source tab if you know web development.
+Check that input fields map to the correct recipient attributes.
+Duplicate a field to add First Name, then update its label and mapping.
+Add newsletter checkboxes, link them to subscription services and keep them non-mandatory.
+
+Preview, publish and test
+
+Save, then preview the page as an anonymous visitor or a selected recipient.
+Publish from the dashboard, open the public URL and submit the form.
+Confirm in Adobe Campaign that the recipient was added to the correct folder.
+
+
+c) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/tutorials/create-a-survey
+This video shows how to create and publish a survey in Adobe Campaign Classic (ACC).
+
+Create the survey
+
+Go to the Campaigns or Profiles and Targets tab, open Web Applications and click Create.
+Choose the new survey template, add a name and optional description, and save.
+
+Build the workflow
+
+A survey needs at least three components: a Page, a Storage box and an End.
+In the Edit tab, drag these onto the diagram and connect them in that order.
+
+Add fields and questions
+
+Double-click the page and use the field creation wizard to add an input linked to a recipient field, such as last name.
+To add a question (the example is "Your Email Format"), right-click the last element in the tree. Then add the answer control under it, here a combo box mapped to the email format field.
+Initialize the list values from the database, save and preview the page.
+
+Set up storage
+
+Double-click the Storage box and choose a reconciliation key to match existing profiles. The video uses last name.
+
+Publish
+
+From the Dashboard, click Publish, then Start.
+The status changes to Online, and you get a URL to share with respondents.
+
+Tip: Last name works for a demo, but many people share one, so responses could update the wrong profile. In real projects, use a more unique key such as email address.
+
+d) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/troubleshooting/login-and-client-console/script-error-during-login-errors
+This video explains how to fix a script error when logging into Adobe Campaign, which the presenter attributes to performance (memory) issues.
+
+Open the serverConf.xml file in Notepad++.
+Search for maxMB.
+Double the value on that line, for example from 512 to 1024.
+
+e) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/troubleshooting/login-and-client-console/console-login-errors
+
+This video covers what to do when users can't log in to the Adobe Campaign console on an on-premise setup.
+
+Problem and cause
+
+Login fails with an "error occurred during the SOAP call" message.
+The web logs showed that temp space was unavailable, which blocked logins.
+
+Fix: database cleanup
+
+In the Explorer, go to Administration > Production > Technical workflows.
+Open the Database cleanup workflow, which deletes obsolete data.
+Use its scheduler to set when it runs (the default is 4 AM daily), then save.
+
+f) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/troubleshooting/workflows/prevent-disabled-accounts-from-stopping-workflow
+
+This video explains how to fix an Adobe Campaign workflow that stops running after the user who created it is disabled.
+
+Open the affected workflow and choose Edit XML source from the Edit dropdown.
+Search for the login attribute (the transcript reads "login=2", which is probably a mishearing of login=").
+Delete the value but keep the double quotes, so it reads login="".
+Click OK, then Save.
+Right-click the workflow and choose Actions > Unconditional stop.
+Reopen the workflow and click Start.
+
+g) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/troubleshooting/workflows/increase-parallel-workflows
+This video explains how to increase the number of campaign workflows that can run in parallel on an Adobe Campaign instance, though the presenter advises against changing it.
+
+Go to the Platform options (usually Administration > Platform > Options).
+Search for "limit" and open NmsOperation_LimitConcurrency.
+Change the number in the Value field, keeping it no higher than 50.
+Restart the operationMgt technical workflow (the transcript reads "Operation MTT", likely a mishearing).
+
+To check how many workflows are running, open the Monitoring tab from the home page and view the workflow heatmap.
+
+h) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/troubleshooting/workflows/keep-result-workflow
+This video shows how to find workflows that have "Keep interim results" turned on in Adobe Campaign Classic. This option retains transition data across the workflow's life cycle, and it's recorded in the workflow's XML source rather than as a separate database field.
+
+In the console, open the workflow list from the left panel.
+From the filter dropdown, choose Advanced filter.
+Set Expression to the XML memo field and Operator to contains.
+Set Value to keepResult="true".
+Click OK to list any matching workflows.
+
+i) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/troubleshooting/workflows/query-delivery-output-names
+This video shows how to fetch delivery XML data (such as the subject) in Adobe Campaign using a JavaScript workflow.
+
+Log in to the client console, go to Workflows, create a new workflow, name it and save.
+Add a JavaScript code activity from the flow control activities, followed by an End.
+Open the JavaScript activity and paste in a script that retrieves the delivery's subject.
+Find the delivery's primary key: open the delivery, go to Properties, and look under the advanced details.
+Put that key into the script without spaces or separators, save, run the workflow and check the output in the logs.
+
+The transcript doesn't include the script itself. A typical version looks like this:
+
+javascript
+var delivery = nms.delivery.load("12345"); // replace with your primary key
+logInfo(delivery.mailParameters.subject);
+// logInfo(delivery.toXMLString()); // prints the full delivery XML
+
+j) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/troubleshooting/workflows/session-expired-approving-offer
+This video explains how to fix a "Session Expired" error when approving an offer in Adobe Campaign.
+
+Log in to Campaign and go to Configuration > Web applications (usually under Administration).
+Open the offer approval web application.
+Click Edit, then open Properties.
+At the bottom, uncheck the option saying the application is accessed via permalinks.
+Save the changes.
+Go to the Dashboard and publish the application.
+
+k) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/troubleshooting/workflows/unconditional-stop-workflow
+This video shows how to unconditionally stop and restart an unresponsive workflow in Adobe Campaign Classic.
+
+In the console, right-click the workflow and choose Actions > Unconditional stop, then click OK.
+From the same menu, choose Purge history to stop further attempts to write to the workflow logs.
+Go to Administration > Production > Technical workflows and open Database cleanup.
+Right-click its Scheduler activity and choose Execute pending task(s) now to clear leftover temporary data and threads.
+When cleanup finishes, restart the stopped workflow.
+
+Before trying this:
+
+Save the logs first. Purging history removes the logs and task history you may need to find the cause.
+Check what the workflow does. Restarting can reprocess data or repeat actions, so verify any deliveries or data updates.
+Time the cleanup carefully. It affects the whole database, so run it during off-peak hours where possible.
+
+summary
+#	Issue	Cause	Fix	Watch out for
+1	Script error when logging in	Performance (memory) issues	Double maxMB in serverConf.xml (e.g. 512 to 1024)	Back up the file, edit the correct process line, reload config and restart services
+2	Console login fails with SOAP call error (on-premise)	Temp space unavailable	Run or reschedule the Database cleanup technical workflow	Run off-peak. If you can't log in, use nlserver cleanup on the server
+3	Workflow stops after its creator is disabled	Workflow XML still references the disabled user's login	Set login="" in the XML source, unconditionally stop, then start	Back up the workflow and check access policies
+4	"Session Expired" when approving an offer	Permalink setting on the offer approval web application	Uncheck the permalink access option, save and publish	Test in non-production first
+5	Unresponsive workflow	Not specified in the video	Unconditional stop, purge history, run Database cleanup, restart	Save logs before purging and check that a restart won't repeat actions
+
+l) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/troubleshooting/deliveries-and-channels/disabled-messages-sending-emails
+This video explains what to do when Message Center emails or SMS keep being sent after you've disabled them in Adobe Campaign.
+
+In the console, go to Administration > Production > Message Center > Technical workflows.
+Select the RT events processing workflow and click Stop.
+On the RT (execution) instance, go to Message Center > Default > Deliveries and open the relevant year and month folder (the example is July 2021).
+Select the delivery still being used for that event and click Stop.
+Return to Technical workflows and start RT events processing again.
+If messages are still sent, contact Adobe Campaign Support.
+
+m) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/troubleshooting/deliveries-and-channels/message-cancelled-error
+This video explains how to fix a "message cancelled: representation unavailable" error when sending an offer email in Adobe Campaign.
+
+Open the Adobe Campaign Classic console.
+Go to Deliveries in the left panel and open the affected delivery.
+Click the Offers icon in the top toolbar.
+In the offer management window, tick Do not display anything if no offers are selected.
+Click OK.
+If the error persists, contact Adobe Campaign Support.
+
+n) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/troubleshooting/deliveries-and-channels/resolve-pending-state-sms-delivery
+This video explains how to fix SMS deliveries stuck in "Pending" for newly created external accounts in Adobe Campaign Classic. The fix is to add the SMS affinity to the server configuration.
+
+In the console, open the pending delivery and click Properties.
+Under the Topology tab, click the search (magnifier) icon and note the SMS affinity assigned.
+In the conf folder of your Campaign installation, open the instance configuration file (the example is config-TEST.xml).
+Find the IPAffinity tag, add the SMS affinity as shown in the video, and save.
+Reload the configuration or restart the instance.
+
+o) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/troubleshooting/deliveries-and-channels/sms-broad-log
+This video explains how to troubleshoot SMS broad logs showing "Sent" even when the number is incorrect in Adobe Campaign.
+
+A status of "Sent" with the reason "Sent to provider" only means the provider accepted the message. If messages to wrong numbers never move on from it, the SMS external account may be misconfigured.
+
+Open the SMS external account.
+Under the Mobile channel settings, go to SMSC specificities.
+Check the extraction regex fields, since each provider may format its responses differently.
+In Connection settings, tick Enable verbose SMPP traces in the log file.
+Review the provider's inbound responses in the logs and adjust the regex to match them.
+If the issue persists, contact Adobe Campaign Support.
+
+p) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/troubleshooting/deliveries-and-channels/publishing-permissions-issues
+This video explains how to fix Message Center publishing permission errors in Adobe Campaign Classic (the version mentioned sounds like build 9182). Non-admin users may get a 403 error when publishing or unpublishing templates.
+
+Open the Adobe Campaign Classic console.
+Go to Administration > Production > Objects created automatically > Transactional message templates.
+Right-click the folder and choose Properties.
+Under the Security tab, click Add.
+Select the affected operator and grant read and write access.
+Save the changes.
+If the error persists, there may be a problem with the underlying SOAP call, so contact Adobe Campaign Support.
+
+q) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/troubleshooting/administration/allow-all-ip-address-to-make-soap-calls
+This video shows how to open SOAP API access to more IP addresses in Adobe Campaign Classic by editing the server's security zone settings.
+
+Log in to the client console.
+On the server, open the configuration file in the installation folder. The transcript says "bin" and "cons", but this is most likely serverConf.xml in the conf folder.
+Find the securityZone section.
+Copy the network entry as shown in the video and paste it into the security zone.
+The addresses covered by that entry can then connect, not just the previously whitelisted IPs. The transcript doesn't show the exact values or mention saving and reloading.
+
+Security warning: I don't recommend allowing all IPs, especially in production. It exposes the SOAP API to anyone who can reach the server, which puts recipient data at risk if credentials are weak or leaked.
+
+r) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/troubleshooting/administration/ssl-pre-requisites
+This video covers the prerequisites for an SSL certificate on an Adobe Campaign subdomain.
+
+Check whether SSL is already in place
+
+Run the subdomain through an online SSL checker, which shows certificate details if one is installed.
+Or open the https:// URL in a browser, watch for errors and click the lock icon.
+
+Certificate requirements
+
+It must be in PEM format. Opened in Notepad++, it starts with -----BEGIN CERTIFICATE-----.
+The key should be no longer than 2048-bit, according to the video.
+It must be signed by a valid certificate authority.
+If there are intermediate certificates, provide Adobe with the root and all intermediates.
+Use the same details as in the CSR (certificate signing request) to avoid delays or mismatches.
+
+s) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/troubleshooting/administration/missing-parameters-app-subscription
+This video explains how to capture additional parameters that aren't populating in the appSubscriptionRcp table (mobile app subscriptions) in Adobe Campaign.
+
+In the client console, go to Profiles and Targets > Services and Subscriptions.
+Select your mobile application service and click Edit at the top left.
+Open the application and choose Subscription parameters.
+Click Add and enter the parameter name.
+In the Destination field, choose where to store the value (the example maps it through Recipient to the mobile field).
+Repeat for any other parameters, then save.
+
+t) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/troubleshooting/administration/troubleshooting-memory-issues
+This video explains how to fix an out of memory error when generating reports on large data volumes in an on-premise Adobe Campaign installation.
+
+Cause: Campaign's JavaScript interpreter has a memory limit, 64 MB by default (your instance may differ).
+
+Fix (performed by a system administrator)
+
+Locate serverConf.xml in the installation's conf folder.
+Copy it to a different directory as a backup.
+Open the original in a text editor and find the maxMB setting.
+Increase it to 128 and save.
+Open a terminal with administrator rights, go to the bin folder and run the command to reload the configuration. The transcript doesn't show it, but it's typically nlserver config -reload.
+Generate the report again from the console.
+If it still fails, try 256, then 512 MB.
+
+Limit: don't go beyond 512 MB. If the error persists, the built-in report isn't suited to your data volume, so design a custom report.
+
+Tip: if the reload doesn't take effect, restart the web server and Campaign services during a quiet period.
+
+u) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/troubleshooting/administration/load-balancer-issues
+This video explains how the load balancer behaves when Adobe Campaign services restart.
+
+Restart schedule
+
+Each container in an instance restarts daily.
+To see the schedule, go to Monitoring from the console home page and open any process. It shows the next restart time and previous restarts.
+
+Load balancer behavior
+
+It doesn't proactively detect that a container is down. It finds out only when a request reaches that container's web module.
+It doesn't redirect a failed request to the second container.
+A request hitting a restarting web module gets a 503 Service Unavailable error, or HTTP 500 if the security zone is set to return generic errors.
+The failed request is lost.
+
+Recommendation: build a retry mechanism into the calling system.
+
+v) https://experienceleague.adobe.com/en/docs/campaign-classic-learn/troubleshooting/administration/unpublish-web-application
+This video explains how to unpublish (close) a web application in Adobe Campaign Classic.
+
+In the console, go to Resources > Online > Web applications.
+Select the web application you want to unpublish.
+Click Publish at the top.
+In the publication wizard, set the new status to Closed.
+Click Start and wait for it to finish.
+
+The application is now deactivated, and anyone opening its link sees a message saying "This survey is currently closed."
+
+summary
+6	Messages still sent after disabling in Message Center	Stop RT events processing, stop the delivery, restart the workflow	Other transactional messages may be delayed
+7	"Representation unavailable" in offer delivery	Enable Do not display anything if no offers are selected	Check offer approval and email representation
+8	SMS delivery stuck in pending	Add SMS affinity to the instance config, then reload or restart	Hosted customers contact Adobe
+9	SMS shows "Sent" for wrong numbers	Check the extraction regex and enable SMPP traces	Turn traces off afterwards
+10	403 error publishing Message Center templates	Give the operator read and write access to the templates folder	Grant only to those who need it
+11	Additional app parameters not populating	Add them under Subscription parameters	Names must match what the app sends
+12	Out of memory during reports	Raise JavaScript maxMB to 128, then 256 or 512, and reload config	Don't exceed 512 MB
