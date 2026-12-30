@@ -1,0 +1,126 @@
+1. https://experienceleague.adobe.com/en/docs/target/using/integrate/campaign-and-target
+This Adobe video by Mike Meinier shows how to integrate Adobe Target with Adobe Campaign, so that email images are personalized by user attributes.
+
+In Adobe Target
+
+Create redirect offers. They don't redirect anyone here, but return an image URL.
+Create audiences based on gender and favorite sport (e.g., female hiking, male hiking).
+Create an activity that uses these audiences and offers, and note the location (rawbox) name, as Campaign needs it.
+
+In Adobe Campaign
+
+Go to Administration → Application Settings → Options, search for "Target", and enter your Target client code as the Adobe Target Tenant Name. You'll find the code in Target under Setup → Implementation.
+Create an email, select the audience, and add personalization such as "Hello [First Name]".
+Insert Dynamic Image Content from Target. This option appears only after the tenant name is set.
+Add a default image (used if gender is unknown), enter the matching location name, add a Target property if you use them, and pass gender as a parameter.
+Create, prepare and send the email.
+
+Key takeaway: the only settings change is in Campaign. Target just needs the offers, audiences and activity.
+
+The video passes only gender to Target, although the audiences are described as using favorite sport too. If your audiences depend on both, check that Target receives both values.
+
+2. https://experienceleague.adobe.com/en/docs/campaign-classic-learn/tutorials/sending-messages/push-channel/configure-push-using-aep-mobile-sdk
+This video shows how to set up the Adobe Experience Platform Mobile SDK so you can send and track push notifications from Adobe Campaign Classic.
+
+1. Create the service in Campaign Classic
+
+Go to Profiles and Targets → Services and Subscriptions → Create, and choose the Mobile application type.
+Add the iOS and Android versions of the app.
+Define any application variables (custom payload fields), subscription parameters (mapped to the subscriber schema) and custom sounds.
+For iOS, configure the sandbox and production versions separately. Upload each P12 certificate, test the connection and note each integration key.
+
+2. Configure the SDK in Adobe Launch
+
+Create a new mobile property.
+Install the Adobe Campaign Classic extension (Mobile Core and Profile are there by default).
+Enter the registration and tracking endpoints (from your Campaign administrator) and the integration keys for development, staging and production.
+Add a library, then save and build it for development.
+
+3. Install it in the app
+
+Follow the instructions under Environments, using CocoaPods for iOS or Gradle for Android.
+The developer initializes the SDK and adds calls to the register device and track notification APIs.
+
+After that, you can start testing push notifications from Campaign.
+
+Adobe Launch is now called Tags in Adobe Experience Platform, so the menus may look different from the video. For Android, also check that your setup uses the current Firebase (FCM HTTP v1) configuration.
+
+3. https://experienceleague.adobe.com/en/docs/campaign-classic-learn/tutorials/sending-messages/sms-channel/create-a-sms-delivery 
+
+This Adobe video shows how to create and send an SMS delivery in Adobe Campaign.
+
+Prerequisites
+
+Recipient profiles need a mobile number.
+You need an external account (specifying the connector and message type) and a delivery template that references it. The demo uses an existing SMPP account and template.
+
+Steps
+
+In the delivery dashboard, click Create.
+Select the SMS delivery template, add a label, code and description, and click Continue.
+Choose the target population (here, a custom list).
+Optionally, use Schedule to set a later send date.
+View or edit the content, preview it for a selected recipient, and save.
+When ready, send it, then analyze and confirm the delivery.
+
+You can follow similar steps inside a campaign workflow.
+
+4. https://experienceleague.adobe.com/en/docs/campaign-classic-learn/tutorials/sending-messages/direct-mail/creating-direct-mail-deliveries
+This Adobe video shows how to create a direct mail delivery and use seed addresses in Adobe Campaign.
+
+Key concepts
+
+The main output of a direct mail delivery is an extraction file of names and postal addresses, which goes to a fulfillment provider.
+A provider can be modeled in Campaign to transfer the file automatically by FTP and deduct costs from the budget. Otherwise, you can download the file and email it.
+Seed addresses are added to the target to verify delivery and detect misuse of your list. They are stored separately from recipients.
+Seeds can be inserted at the start or end, randomly, or by respecting the sort order (the default). The default requires sorting the file, or you'll get a runtime error.
+
+Demo steps
+
+Create a campaign, enable extraction validation and assign a reviewer.
+Add seed addresses.
+In the workflow, query female recipients over 25 with a non-empty zip code, then add a Direct mail delivery.
+Set the file name with the date, using underscores or dashes instead of slashes.
+Choose the output columns, sort order, CSV format and any text transformations.
+Enable local download, then start the workflow.
+Preview the file, checking columns, sorting and seeds, then approve it.
+Download the file and send it to the provider.
+
+5. https://experienceleague.adobe.com/en/docs/campaign-classic-learn/tutorials/sending-messages/email-channel/create-and-design-email-deliveries
+This Adobe video shows how to create and design an email delivery in Adobe Campaign Classic.
+
+Go to Deliveries and click Create.
+Choose the Email delivery template, add a label and click Continue.
+Click To and add the target population (in the demo, the presenter's own address, using individual recipient mapping).
+Add any attachments.
+Enter the subject line.
+Design the content with the rich text editor. Campaign generates the HTML, which you can view in the Source tab.
+Add personalization fields, such as first and last name, to the subject or body.
+Use the Preview tab to check personalization for specific recipients.
+Save the delivery, which then appears in the deliveries list.
+
+The demo stops at saving, so the email isn't sent. To send it, you would normally send a proof first, then analyze and confirm the delivery.
+
+6. https://experienceleague.adobe.com/en/docs/campaign-classic-learn/tutorials/sending-messages/email-channel/managing-seed-and-proofs
+This Adobe video shows how to add proofs and seed addresses to an email, then approve and send it in Adobe Campaign.
+
+Add proofs and seeds
+
+Open the email and click To.
+In Target of the proofs, click Add, choose your proof recipients and click Finish.
+In Seed addresses, click Import seed templates, select the seeds and confirm.
+
+Send the proof
+
+Click Send a proof, check the proof target and click Analyze.
+If there are no warnings, confirm the delivery.
+
+Send the email
+
+Once the proof is validated, click Send and run the analysis.
+Submit the target for approval, then the content. Approve them yourself if you have the rights, or wait for the validator.
+Confirm the delivery and check the status line to see when it has finished.
+
+Proofs vs. seeds: proofs receive a test version for review before sending. Seed addresses are added to the real delivery, so you can check that it went out and how it looks.
+
+
