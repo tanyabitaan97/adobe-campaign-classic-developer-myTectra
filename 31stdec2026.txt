@@ -1,0 +1,158 @@
+31st dec 2026
+
+1. https://experienceleague.adobe.com/en/docs/campaign-classic-learn/tutorials/sending-messages/email-channel/design-email-delivery-content
+This video explains how to create, personalize and test email content in Adobe Campaign Classic.
+
+Email headers: You set the sender's name and address through the From link, and can personalize these and the subject line with recipient fields. The subject is mandatory.
+Content: You can load HTML and plain-text versions from local files, or paste HTML code into the Source subtab. The HTML editor offers text formatting, lists, links, images, alignment, styles, spell check and emoticons.
+Testing: The Preview subtab shows how personalization and conditional content appear for a specific recipient or seed address.
+Content management templates: Selecting a template under Properties > Advanced adds an Edit tab, where you fill in fields that are formatted according to the template's rules.
+Images: Images can come from your computer, a server or the Adobe Campaign public resources library. They're uploaded automatically during delivery analysis, except local images, which you must upload beforehand. You can also choose to include images in the email itself.
+Barcodes: You can insert various standard barcode types, optionally personalize their values and resize them. A cross in the preview indicates an incorrect value.
+
+Key takeaway: Preview the message for real recipients or seed addresses, and make sure local images are uploaded before sending.
+These are the icons and buttons mentioned in the transcript. It doesn't describe what most of them look like.
+
+Personalization field buttons: shown in yellow to the right of the From and Subject input fields, and used to insert recipient details.
+Open icon: loads HTML or text files from your computer.
+Image icon: inserts an image from a local file or the library.
+Emoticons icon: opens the emoticon pop-up in the HTML tab.
+Tracking & Images icon: in the toolbar, used to insert and manage images and check their status.
+Upload images straightaway: uploads images to the server without waiting for delivery analysis. The video calls it both an icon and a link.
+
+The HTML tab also has tools for bold, italic, underline, bulleted lists, hyperlinks, text alignment, styles and spell check, though the transcript doesn't explicitly call these icons.
+
+2.https://experienceleague.adobe.com/en/docs/campaign-classic-learn/tutorials/sending-messages/email-channel/configure-deliveries-for-ab-testing
+This video shows how to build an A/B testing workflow in Adobe Campaign to find which email subject performs better.
+
+Create the workflow: Name it (e.g. demo-workflow), choose a folder, add an optional description and save.
+Target recipients: Add a Query activity and label it "newsletter recipients".
+Split the population: Add a Split activity with two subsets of 10% each, one per new subject.
+Send to the rest: Enable "Generate complement" in the General tab so the remaining recipients get the current subject.
+Add deliveries: Add and label a delivery for each of the three subsets.
+Finish and start: Add Start and End activities, then start the workflow.
+Compare results: After sending, check the delivery logs to see which subject was most successful. A workflow can also pick the winner and send it to the remaining population automatically.
+
+Icons, activities and options used
+
+Item	Purpose
+Query icon	Selects the target population
+Split activity	Divides the population into subsets
+Add option	Adds another subset
+Generate complement option	Creates a transition for the remaining population
+Delivery activity	Sends each email version
+Start and End activities	Mark the beginning and end of the workflow
+
+Only the Query icon is explicitly called an icon, and the transcript doesn't describe what any of these look like.
+
+3. https://experienceleague.adobe.com/en/docs/campaign-classic-learn/tutorials/sending-messages/email-channel/configuring-dynamic-content
+This video explains how to configure dynamic content in Adobe Campaign Classic, so that emails change based on each recipient's attributes.
+
+Why use it: Content becomes more relevant, appealing and personal, without creating many separate versions.
+JavaScript constructs: <%= %> inserts data such as a name, <% %> runs logic such as conditions, and <%@ %> includes a personalization block.
+Personalization blocks: These are reusable pieces of content. Some are built in (greetings, mirror page, subscription links), and you can create your own under Resources > Campaign Management > Personalization blocks.
+Demo: A "member block" shows a different link based on membership level:
+Membership level	Link shown
+0 (not a member)	Register
+4 (premium member)	Premium login
+Any other value (other members)	Login
+Testing: The greeting and member blocks are added to an email, then previewed with different recipients to confirm the correct link appears.
+
+Icons, buttons and menus used
+
+Item	Purpose
+New button	Creates a personalization block
+HTML/text rendering tick box	Lets the block render in either format
+Source and HTML tabs	Edit the code and view the layout
+Conditional content dropdown	Inserts if, else if and else
+Recipient field dropdown	Inserts attributes such as membership level
+Hyperlink button	Adds the register and login links
+Add button	Confirms the hyperlink
+Include > Other menu	Adds personalization blocks to the email
+
+
+4. https://experienceleague.adobe.com/en/docs/campaign-classic-learn/tutorials/sending-messages/email-channel/defining-interactive-email-content-with-amp
+This video shows how to use the AMP format in Adobe Campaign Classic emails.
+
+What AMP is: A Google web component framework, offered alongside HTML and plain text for email.
+Benefits: Emails can be interactive, with accordions, carousels, forms, surveys and newsletter sign-ups. Content such as product prices can also stay up to date.
+Activation: Go to Tools > Advanced > Import package, choose the standard package, select AMP support and install it.
+Creating content: Campaign has no AMP editor, so build the email at playground.amp.dev in AMP for Email mode, then paste the code into the AMP content tab. You can then add personalization, such as the recipient's first name in the subject.
+Delivery: AMP is sent as an extra MIME part alongside HTML and plain text for compatibility. The video names Gmail as a supporting client and shows an interactive carousel there.
+
+Icons, buttons and menus used
+
+Item	Purpose
+Import package option	Starts the AMP installation
+Next button	Continues the installation
+Monitor	Confirms the installation
+Create new delivery option	Creates the email
+AMP content tab	Holds the AMP code
+AMP for Email drop-down	Sets the format in the AMP playground
+Personalization field option	Adds the first name to the subject
+
+5. https://experienceleague.adobe.com/en/docs/campaign-classic-learn/tutorials/sending-messages/email-channel/add-attachments-to-an-email-delivery
+This video explains how to add attachments to email deliveries in Adobe Campaign Classic.
+
+Two kinds: You can attach a local file or a calculated attachment, which can be personalized.
+Adding a file: Click Attachments > Add > File, or drag and drop it into the attachments field.
+Upload: The file must be on the server. If your local copy changes, a warning appears and you should update the server version.
+Advanced tab: You can filter which recipients get an attachment using a JavaScript script, and personalize the file name (e.g. recipient's name and today's date).
+
+Calculated attachment types
+
+Type	How it works
+File name specified in the delivery template	Attaches a chosen local file
+Content personalized and converted to PDF	Creates a personalized PDF for each recipient
+File name computed during delivery analysis	Same file for everyone; useful for external processes or workflows
+File name computed during delivery for each message	File can differ by recipient
+
+Icons, buttons and options used
+
+Item	Purpose
+Attachments link	Opens the attached files pop-up
+Add drop-down	Chooses File or Calculated attachment
+Attach button	Opens the file manager
+Browse option	Selects a local file
+Upload/Update on server	Sends the file to the server
+Progress bar	Shows upload progress
+Green arrow icon	Shows the file already exists on the server
+Preview option	Checks the attachment for a specific recipient
+Personalization fields button	Inserts recipient details
+OK button	Confirms the settings
+
+The green arrow is the only icon whose appearance the transcript clearly describes.
+
+Here's how to create a personalized PDF attachment, based on the video:
+
+Prepare the file. Create a document with personalization fields where you want each recipient's details, such as first and last name. The video later shows an .odt file in a related example.
+Open attachments. In your email delivery or template, click Attachments.
+Add it. Click Add > Calculated attachment.
+Choose the type. In the General tab, select "The content of the file is personalized and converted to PDF during the delivery of each message."
+Select the file. Browse for your document and enter a label if you like.
+Upload it. Select Upload file on the server, then click Update on server and wait for the progress bar to finish.
+Preview. Use the preview option, pick a test recipient and check that their details appear correctly.
+Confirm and send. Click OK, analyze the delivery, then start it.
+
+Each recipient then receives a PDF containing their own details.
+
+If you change the local file later, update it on the server again before sending, or the server copy will be out of date.
+
+6. https://experienceleague.adobe.com/en/docs/campaign-learn/tutorials/sending-messages/email/design-emails-for-deliverability
+This video covers designing emails for good deliverability, meaning they arrive promptly and correctly without bouncing or being marked as spam. It focuses on four areas.
+
+Infrastructure: Warm up your IP by increasing volume gradually, send small batches regularly, and use a properly formed sender address.
+Content quality: Preview content, send proofs, check the spam score, include a plain-text version, fix HTML errors and provide an easy opt-out.
+Data quality: Verify recipient lists, remove duplicate, incomplete or malformed addresses, use quarantine and confirm subscriptions with double opt-in.
+Reputation: This builds from getting the other three right and targeting engaged recipients.
+
+Icons, buttons and tools used
+
+Item	Purpose
+Preview tab	Checks personalization for recipients
+SpamAssassin anti-spam checker	Flags spam risks
+More link	Shows the analysis, score and tips
+HTML to Text button	Creates a plain-text version
+HTML diagnostics tool	Finds warnings and errors
+Auto-correct the HTML issues button	Fixes errors (can't be undone)
+Opt-out links and forms	Let recipients unsubscribe
